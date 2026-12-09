@@ -1,0 +1,1883 @@
+index.html
+<html lang="yo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKY DAEMA — SKY DATA AIRTIME ENTERPRISE MASTER APP</title>
+  <script src="https://sdk.monnify.com/plugin/v1/monnify.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #e2e8f0;
+      margin: 0;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .app-container, .app-container * { max-width: 100%; }
+    .app-container {
+      background: #ffffff;
+      width: 100% !important;
+      max-width: 480px !important;
+      margin: 0 auto !important;
+      border-radius: 18px !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      overflow: hidden !important;
+      position: relative;
+    }
+    .top-header {
+      background: linear-gradient(135deg, #0284c7 0%, #0f294a 100%);
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-header h1 { margin: 0; font-size: 19px; letter-spacing: 0.4px; }
+    .top-header h1 span { color: #fbbf24; }
+    .top-header .full-brand-sub { color: #fde68a; font-size: 10px; font-weight: 700; display: block; margin-top: 2px; }
+    .top-header small#roleBanner { color: #bae6fd; font-size: 11px; display: block; margin-top: 2px; }
+
+    .udm-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .udm-btn.left {
+      background: #0f294a;
+      color: #fbbf24;
+      border-color: #38bdf8;
+    }
+    .udm-drawer {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border-bottom: 2px solid #0284c7;
+    }
+    .udm-item {
+      width: 100%;
+      text-align: left;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .udm-item:hover { background: #0284c7; border-color: #38bdf8; }
+
+    .sub-bar {
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .content { padding: 15px; }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      color: #1e294a;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    input[readonly] {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap input { padding-right: 68px; }
+    .eye-btn {
+      position: absolute;
+      right: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .grid-3 {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .btn {
+      display: block !important;
+      width: 100% !important;
+      padding: 11px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: normal !important;
+    }
+    .btn.primary { background: #0284c7; color: #ffffff; }
+    .btn.gold { background: #eab308; color: #0f172a; }
+    .btn.dark { background: #0f294a; color: #ffffff; }
+    .btn.green { background: #16a34a; color: #ffffff; }
+    .btn.red { background: #dc2626; color: #ffffff; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .plan-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 6px;
+      background: #ffffff;
+      text-align: center;
+      cursor: pointer;
+    }
+    .plan-card.selected { border-color: #0284c7; background: #e0f2fe; }
+
+    .acct-box {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 11px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .acct-box strong { color: #fbbf24; font-size: 17px; letter-spacing: 1px; }
+
+    .indicator-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .dot-green { background: #16a34a; box-shadow: 0 0 8px #16a34a; }
+    .dot-red { background: #dc2626; box-shadow: 0 0 8px #dc2626; }
+
+    .log-box {
+      max-height: 180px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .log-row {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .lang-switcher-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .lang-switcher-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f294a;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .lang-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #0284c7;
+      background: #ffffff;
+      color: #0f294a;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .sync-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .sync-pill.online {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    #statusBox {
+      margin: 12px 15px 16px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="app-container" id="skyDaemaApp">
+  <div class="top-header">
+    <div>
+      <h1>SKY <span>DAEMA</span></h1>
+      <span class="full-brand-sub">SKY DATA AIRTIME ENTERPRISE MASTER APP</span>
+      <small id="roleBanner">Kaabọ • Nigeria Enterprise Network</small>
+      <span id="backendStatusPill" class="sync-pill">Local Mode (Offline/Ready)</span>
+    </div>
+    <button type="button" class="udm-btn" id="rightUdmBtn">☰ Menu</button>
+  </div>
+
+  <div id="rightUdmDrawer" class="udm-drawer hidden">
+    <button type="button" class="udm-item" id="udmNewWorkersBtn">1. NEW WORKERS / REGISTER (Forúkọsílẹ̀ Báyìí)</button>
+    <button type="button" class="udm-item" id="udmSignInBtn">2. SIGN IN (Oṣìṣẹ́ & Ọ̀gá Dashboard)</button>
+    <button type="button" class="udm-item" id="udmWelcomeBtn">🏠 Padà Sí Welcome Page</button>
+    <button type="button" class="udm-item" id="udmLogoutBtn">🚪 Jáde / Sign Out</button>
+  </div>
+
+  <div id="dashboardSubBar" class="sub-bar hidden">
+    <button type="button" class="udm-btn left" id="leftUdmBtn">☰ Dashboard Menu</button>
+    <span id="activeUserTag" style="font-weight:bold; color:#0f294a;">---</span>
+  </div>
+
+  <div id="leftUdmDrawer" class="udm-drawer hidden">
+    <div id="workerMenuItems" class="hidden">
+      <button type="button" class="udm-item" id="wBtnCashPayment">💵 SALE BY CASH PAYMENT</button>
+      <button type="button" class="udm-item" id="wBtnRemitCash">🏦 San Owó Cash Wọlé (Monnify Remit)</button>
+      <button type="button" class="udm-item" id="wBtnMessageOga">💬 Fi Message Ránṣẹ́ Sí Ọ̀gá</button>
+      <button type="button" class="udm-item" id="wBtnCalculator">🧮 Calculator (90-Day Storage)</button>
+    </div>
+
+    <div id="ogaMenuItems" class="hidden">
+      <button type="button" class="udm-item" id="oBtnCashPayment">💵 SALE BY CASH PAYMENT</button>
+      <button type="button" class="udm-item" id="oBtnStatement">📄 STATEMENT (Sales, Payments & Debts)</button>
+      <button type="button" class="udm-item" id="oBtnRegForm">📋 WORKERS REGISTRATION FORM</button>
+      <button type="button" class="udm-item" id="oBtnReconcile">⚖️ Weekly / Monthly & Reconciliation</button>
+      <button type="button" class="udm-item" id="oBtnMonnifyCfg">🔑 Monnify, Backend & Render Link</button>
+      <button type="button" class="udm-item" id="oBtnStock">📦 STOCK (Dashboard Ọ̀gá)</button>
+      <button type="button" class="udm-item" id="oBtnRegEngine">🛠️ ENGINE REGISTER NEW WORKERS</button>
+      <button type="button" class="udm-item" id="oBtnWhatsAppP2P">📲 Workers Messages (WhatsApp & P2P)</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- WELCOME -->
+    <div id="welcomeView">
+      <div class="card" style="text-align:center;">
+        <div class="lang-switcher-box" id="languageSwitcherEngine">
+          <span class="lang-switcher-title" id="langSwitcherLabel">🌐 LANGUAGE SWITCHER ENGINE (ÈDÈ YORÙBÁ & ENGLISH):</span>
+          <div class="grid-2">
+            <button type="button" class="lang-btn active" id="langYoBtn" data-lang="yo">Èdè Yorùbá</button>
+            <button type="button" class="lang-btn" id="langEnBtn" data-lang="en">English Language</button>
+          </div>
+        </div>
+
+        <h2 id="welcomeTitle" style="margin:0 0 4px; color:#0f294a;">Kaabọ Sori SKY DAEMA</h2>
+        <div id="welcomeFullName" style="font-size:11px; font-weight:800; color:#0284c7; margin-bottom:8px;">
+          SKY DATA AIRTIME ENTERPRISE MASTER APP
+        </div>
+        <p id="welcomeDesc" style="font-size:12px; color:#475569; margin:0 0 10px;">
+          Ẹ tẹ bọ́tìnì <strong>☰ Menu</strong> tàbí kí ẹ lo àwọn bọ́tìnì ìsàlẹ̀ yìí láti forúkọsílẹ̀ tàbí wọlé.
+        </p>
+        <div class="grid-2">
+          <button type="button" class="btn gold" id="quickNewWorkerBtn">NEW WORKERS / REGISTER</button>
+          <button type="button" class="btn primary" id="quickSignInBtn">SIGN IN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW WORKER / OGA REGISTRATION -->
+    <div id="newWorkerView" class="hidden">
+      <div class="card">
+        <h3 id="regTitle" style="margin:0 0 8px; color:#0f294a;">Ìforúkọsílẹ̀ Tuntun (New Worker / Ọ̀gá)</h3>
+
+        <label for="nwRegCode" id="lblNwRegCode">1. Registration Code (Ọ̀gá: SKY-OGA-2026):</label>
+        <input type="text" id="nwRegCode" placeholder="SKY-OGA-2026 tàbí SKY-W-101" />
+
+        <label for="nwEnginePass" id="lblNwEnginePass">2. Access / Engine Password (Ọ̀gá: SkyOga#2026!):</label>
+        <div class="pw-wrap">
+          <input type="password" id="nwEnginePass" placeholder="Tẹ Access / Engine Password" />
+          <button type="button" class="eye-btn" data-target="nwEnginePass">Show</button>
+        </div>
+
+        <label for="nwCreatePass" id="lblNwCreatePass">3. Create Your Login Password:</label>
+        <div class="pw-wrap">
+          <input type="password" id="nwCreatePass" placeholder="Da login password tire sile" />
+          <button type="button" class="eye-btn" data-target="nwCreatePass">Show</button>
+        </div>
+
+        <label id="lblLiveCam">4. Live Camera:</label>
+        <video id="liveCamVideo" autoplay playsinline muted style="width:100%; border-radius:8px; background:#0f172a; min-height:150px; max-height:200px;"></video>
+        <canvas id="liveCamCanvas" class="hidden"></canvas>
+        <img id="liveCamPreview" alt="Live Capture" class="hidden" style="width:84px; height:84px; object-fit:cover; border-radius:50%; margin-top:8px; border:2px solid #0284c7;" />
+
+        <div class="grid-2">
+          <button type="button" class="btn primary" id="turnOnCamBtn">🎥 Tàn Camera</button>
+          <button type="button" class="btn dark" id="captureLiveBtn">📸 Ya Fọ́tò Live</button>
+        </div>
+
+        <button type="button" class="btn green" id="registerNewNowBtn">REGISTER NEW NOW</button>
+      </div>
+    </div>
+
+    <!-- SIGN IN -->
+    <div id="signInView" class="hidden">
+      <div class="card">
+        <h3 id="signInTitle" style="margin:0 0 8px; color:#0f294a;">SIGN IN (Oṣìṣẹ́ & Ọ̀gá)</h3>
+
+        <label for="loginRegCode" id="lblLoginRegCode">1. Registration Code:</label>
+        <input type="text" id="loginRegCode" placeholder="SKY-OGA-2026 tàbí SKY-W-101" />
+
+        <label for="loginCreateCode" id="lblLoginPass">2. Access Password / Login Password:</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginCreateCode" placeholder="Te password re" />
+          <button type="button" class="eye-btn" data-target="loginCreateCode">Show</button>
+        </div>
+
+        <button type="button" class="btn primary" id="submitSignInBtn">Wọlé Sínú Dashboard</button>
+        <button type="button" class="btn gold" id="openResetPassBtn">Reset Password (OTP sí WhatsApp)</button>
+
+        <div id="resetPassBox" class="card hidden" style="background:#fffbeb; border-color:#f59e0b;">
+          <strong style="font-size:12px;">Reset Password (Send OTP sí WhatsApp)</strong>
+          <label for="resetRegCode">Registration Code:</label>
+          <input type="text" id="resetRegCode" placeholder="SKY-OGA-2026" />
+          <label for="resetWhatsapp">WhatsApp Number (11 digits):</label>
+          <input type="tel" id="resetWhatsapp" placeholder="07069344855" maxlength="11" />
+          <button type="button" class="btn dark" id="sendWhatsappOtpBtn">Fi OTP Ránṣẹ́ Sínú WhatsApp</button>
+
+          <div id="otpVerifyArea" class="hidden">
+            <label for="otpCodeInput">OTP 6-digit:</label>
+            <input type="text" id="otpCodeInput" placeholder="123456" maxlength="6" />
+            <label for="newResetPassword">New Login Password:</label>
+            <div class="pw-wrap">
+              <input type="password" id="newResetPassword" placeholder="Password tuntun" />
+              <button type="button" class="eye-btn" data-target="newResetPassword">Show</button>
+            </div>
+            <button type="button" class="btn green" id="confirmResetPassBtn">Fi Password Tuntun Mulẹ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALES DASHBOARD -->
+    <div id="salesDashboardView" class="hidden">
+      <div class="acct-box" id="userIdentityCard">
+        <div style="font-size:11px; color:#93c5fd;">Dáṣìbọ̀ọ̀dù Olùlò / User Dashboard</div>
+        <div id="dashUserName" style="font-weight:bold; font-size:14px; margin-top:2px;">---</div>
+        <div id="dashUserCode" style="font-size:11px; color:#e2e8f0;">---</div>
+        <div style="margin-top:6px;">
+          <small style="color:#93c5fd;">Monnify Permanent Account Number:</small><br />
+          <strong id="dashPermanentAcct">---</strong>
+        </div>
+      </div>
+
+      <div id="cashModeBanner" class="card hidden" style="background:#fef9c3; border-color:#eab308; font-size:12px;">
+        <strong>💵 CASH PAYMENT MODE TI ṢIṢẸ́:</strong> Ìṣirò cash yóò wọ inú ìṣirò 9:00 PM àti 11:30 PM lórí backend.
+      </div>
+
+      <label id="lblServiceType">Yan Iru Iṣẹ́ / Select Service:</label>
+      <div class="grid-2">
+        <button type="button" class="plan-card selected" id="srvDataBtn">Mobile Data</button>
+        <button type="button" class="plan-card" id="srvAirtimeBtn">Airtime</button>
+      </div>
+
+      <label for="salePhoneInput" id="lblCustPhone">Nọ́ǹbà Fóònù Oníbàárà (11 digits):</label>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span id="saleNetTag" style="background:#0f294a; color:#fbbf24; padding:9px 10px; border-radius:8px; font-weight:bold; font-size:12px;">MTN</span>
+        <input type="tel" id="salePhoneInput" placeholder="07069344855" maxlength="11" />
+      </div>
+
+      <label id="lblSelectPlan">Yan Plan / Iye:</label>
+      <div class="grid-3" id="salePlansGrid"></div>
+
+      <label for="saleAmountLocked" id="lblSaleAmt">Iye Owó / Amount:</label>
+      <input type="text" id="saleAmountLocked" readonly />
+
+      <div id="normalPaymentControls">
+        <label for="salePayMethod" id="lblPayMethod">Ọ̀nà Ìsanwó / Payment Method:</label>
+        <select id="salePayMethod">
+          <option value="transfer">Transfer (Monnify Account)</option>
+          <option value="card">Bank Card (Monnify)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn gold" id="executeSaleBtn">Ta Ọjà Báyìí (Auto-Deliver)</button>
+    </div>
+
+    <!-- WORKER REMIT -->
+    <div id="workerRemitView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">🏦 San Owó Cash Wọlé (Monnify Account)</h3>
+        <div id="remitSummaryBox" class="acct-box"></div>
+        <label for="remitAmountInput">Iye Owó Tí O San Wọlé (₦):</label>
+        <input type="number" id="remitAmountInput" placeholder="1000" min="1" />
+        <button type="button" class="btn green" id="submitRemitBtn">Fi Ìsanwó Cash Mulẹ</button>
+      </div>
+    </div>
+
+    <!-- WORKER MSG -->
+    <div id="workerMessageView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">Fi Message Ránṣẹ́ Sí Ọ̀gá</h3>
+        <textarea id="wMsgText" rows="3" placeholder="Kọ message rẹ sí Ọ̀gá..."></textarea>
+        <button type="button" class="btn primary" id="sendMsgToOgaBtn">Fi Message Ránṣẹ́</button>
+      </div>
+    </div>
+
+    <!-- WORKER CALC -->
+    <div id="workerCalculatorView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">🧮 Calculator Oṣìṣẹ́ (90-Day Storage)</h3>
+        <input type="text" id="calcExpression" placeholder="bii: 450*3 + 250*2" />
+        <button type="button" class="btn primary" id="runCalcBtn">Ṣe Ìṣirò & Fi Pamọ́</button>
+        <div id="calcResultDisplay" style="font-weight:bold; font-size:15px; margin-top:8px; color:#0f294a;"></div>
+        <div class="log-box" id="calcHistoryList"></div>
+      </div>
+    </div>
+
+    <!-- OGA STATEMENT -->
+    <div id="ogaStatementView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">📄 STATEMENT</h3>
+        <div class="log-box" id="statementList" style="max-height:240px;"></div>
+      </div>
+    </div>
+
+    <!-- OGA REG FORM -->
+    <div id="ogaRegFormView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">📋 WORKERS REGISTRATION FORM</h3>
+        <div class="log-box" id="workersRosterList" style="max-height:240px;"></div>
+      </div>
+    </div>
+
+    <!-- OGA RECONCILE -->
+    <div id="ogaReconcileView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">⚖️ Weekly / Monthly & Reconciliation</h3>
+        <div class="grid-2">
+          <div class="acct-box" style="margin:0;">
+            <small>Weekly Sales</small>
+            <strong id="recWeeklySales">₦0</strong>
+          </div>
+          <div class="acct-box" style="margin:0;">
+            <small>Monthly Sales</small>
+            <strong id="recMonthlySales">₦0</strong>
+          </div>
+        </div>
+        <div class="card" id="recStatusCard" style="margin-top:10px;">
+          <span class="indicator-dot dot-green" id="recIndicatorDot"></span>
+          <strong id="recStatusText">N ṣàyẹ̀wò...</strong>
+        </div>
+
+        <label for="ogaRemitWorkerSelect">Fi Ìsanwó Oṣìṣẹ́ Sílẹ̀:</label>
+        <select id="ogaRemitWorkerSelect"></select>
+        <label for="ogaRemitAmountInput">Iye Owó (₦):</label>
+        <input type="number" id="ogaRemitAmountInput" placeholder="1500" min="1" />
+        <button type="button" class="btn green" id="ogaRecordRemitBtn">Gba Ìsanwó Oṣìṣẹ́ Wọlé</button>
+
+        <div class="log-box" id="workerBalancesList"></div>
+      </div>
+    </div>
+
+    <!-- OGA MONNIFY / BACKEND CONFIG -->
+    <div id="ogaMonnifyCfgView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">🔑 Monnify, Backend & Render Link</h3>
+        <label for="cfgRenderAppLink">Render Frontend Link:</label>
+        <input type="url" id="cfgRenderAppLink" placeholder="https://sky-daema.onrender.com" />
+        <button type="button" class="btn dark" id="openRenderLinkBtn">🌐 Ṣí Render App Link</button>
+
+        <label for="cfgMonnifyApiKey">Monnify API Key:</label>
+        <input type="text" id="cfgMonnifyApiKey" placeholder="MK_LIVE_..." />
+        <label for="cfgMonnifyContract">Monnify Contract Code:</label>
+        <input type="text" id="cfgMonnifyContract" placeholder="Contract Code" />
+        <label for="cfgBackendUrl">Node.js Backend URL:</label>
+        <input type="url" id="cfgBackendUrl" placeholder="https://sky-daema-backend.onrender.com" />
+        <label for="cfgBackendSecret">Backend API Key / Secret (Optional):</label>
+        <input type="password" id="cfgBackendSecret" placeholder="x-sky-api-key (if set on server)" />
+
+        <div class="grid-2">
+          <button type="button" class="btn green" id="saveMonnifyCfgBtn">Fi Àsopọ̀ Pamọ́</button>
+          <button type="button" class="btn primary" id="testBackendSyncBtn">🔄 Test & Sync Backend</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OGA STOCK -->
+    <div id="ogaStockView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">📦 STOCK (Dashboard Ọ̀gá)</h3>
+        <div class="grid-2">
+          <div class="acct-box" style="margin:0;">
+            <small>Capital</small>
+            <strong id="ogaCapDisp">₦5,000</strong>
+          </div>
+          <div class="acct-box" style="margin:0;">
+            <small>Stock Value</small>
+            <strong id="ogaStockValDisp">₦0</strong>
+          </div>
+        </div>
+        <label for="stNet">Nẹ̀tìwọ́ọ̀kì:</label>
+        <select id="stNet">
+          <option value="mtn">MTN</option>
+          <option value="airtel">Airtel</option>
+          <option value="glo">Glo</option>
+          <option value="9mobile">9mobile</option>
+        </select>
+        <label for="stSrv">Irú:</label>
+        <select id="stSrv">
+          <option value="data">Data</option>
+          <option value="airtime">Airtime</option>
+        </select>
+        <label for="stName">Orúkọ Plan:</label>
+        <input type="text" id="stName" placeholder="bii: 1GB SME" />
+        <div class="grid-2">
+          <div>
+            <label for="stPrice">Iye Owó (₦):</label>
+            <input type="number" id="stPrice" placeholder="450" />
+          </div>
+          <div>
+            <label for="stQty">Stock Qty:</label>
+            <input type="number" id="stQty" value="20" />
+          </div>
+        </div>
+        <button type="button" class="btn dark" id="addOgaStockBtn">Fi Stock Wọlé</button>
+      </div>
+    </div>
+
+    <!-- OGA ENGINE REGISTER WORKER -->
+    <div id="ogaRegEngineView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">🛠️ ENGINE REGISTER NEW WORKERS</h3>
+        <label for="genWorkerName">Orúkọ Oṣìṣẹ́:</label>
+        <input type="text" id="genWorkerName" placeholder="Orúkọ kíkún oṣìṣẹ́" />
+        <label for="genWorkerPhone">WhatsApp Number (11 digits):</label>
+        <input type="tel" id="genWorkerPhone" placeholder="07069344855" maxlength="11" />
+        <label for="genRenderLinkInput">Render App Link:</label>
+        <input type="url" id="genRenderLinkInput" placeholder="https://sky-daema.onrender.com" />
+        <button type="button" class="btn gold" id="generateWorkerCredsBtn">Ṣẹ̀dá Register Code & Password</button>
+        <div id="generatedCredsBox" class="acct-box hidden"></div>
+        <button type="button" class="btn green hidden" id="sendWorkerCredsWhatsappBtn">📤 Fi Code, Password & Render Link Sí WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- OGA MESSAGES -->
+    <div id="ogaMessagesP2PView" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">📲 Workers Messages (WhatsApp & P2P)</h3>
+        <label for="p2pTarget">Olùgbà:</label>
+        <select id="p2pTarget">
+          <option value="ALL">Gbogbo Àwọn Oṣìṣẹ́ (Broadcast)</option>
+        </select>
+        <label for="p2pMessageText">Àkọọlẹ Message:</label>
+        <textarea id="p2pMessageText" rows="2" placeholder="Kọ ìránṣẹ́ rẹ..."></textarea>
+        <div class="grid-2">
+          <button type="button" class="btn primary" id="sendP2PInternalBtn">Fi P2P Message Ránṣẹ́</button>
+          <button type="button" class="btn green" id="openWhatsAppShareBtn">Ṣí WhatsApp Direct</button>
+        </div>
+        <div class="log-box" id="p2pMessagesLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="statusBox"></div>
+</div>
+
+<script>
+  const DB_KEY = "sky_daema_enterprise_db_v6";
+  const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+
+  const OGA_CREDENTIALS = {
+    name: "Ọ̀gá SKY DAEMA",
+    regCode: "SKY-OGA-2026",
+    accessPassword: "SkyOga#2026!",
+    whatsapp: "07069344855",
+    monnifyAccount: "6011000001"
+  };
+
+  const I18N = {
+    yo: {
+      htmlLang: "yo",
+      langSwitcherLabel: "🌐 LANGUAGE SWITCHER ENGINE (ÈDÈ YORÙBÁ & ENGLISH):",
+      welcomeBanner: "Kaabọ • SKY DAEMA Enterprise Network",
+      ogaBanner: "DASHBOARD Ọ̀GÁ • SKY DAEMA",
+      workerBanner: "DASHBOARD OṢÌṢẸ́ • SKY DAEMA",
+      welcomeTitle: "Kaabọ Sori SKY DAEMA",
+      welcomeFullName: "SKY DATA AIRTIME ENTERPRISE MASTER APP",
+      welcomeDesc: "Ẹ tẹ bọ́tìnì <strong>☰ Menu</strong> tàbí kí ẹ lo àwọn bọ́tìnì ìsàlẹ̀ yìí láti forúkọsílẹ̀ tàbí wọlé.",
+      quickNewWorkerBtn: "NEW WORKERS / REGISTER",
+      quickSignInBtn: "SIGN IN",
+      udmNewWorkersBtn: "1. NEW WORKERS / REGISTER (Forúkọsílẹ̀ Báyìí)",
+      udmSignInBtn: "2. SIGN IN (Oṣìṣẹ́ & Ọ̀gá Dashboard)",
+      udmWelcomeBtn: "🏠 Padà Sí Welcome Page",
+      udmLogoutBtn: "🚪 Jáde / Sign Out",
+      regTitle: "Ìforúkọsílẹ̀ Tuntun (New Worker / Ọ̀gá)",
+      lblNwRegCode: "1. Registration Code (Ọ̀gá: SKY-OGA-2026):",
+      lblNwEnginePass: "2. Access / Engine Password (Ọ̀gá: SkyOga#2026!):",
+      lblNwCreatePass: "3. Create Your Login Password:",
+      lblLiveCam: "4. Live Camera:",
+      turnOnCamBtn: "🎥 Tàn Camera",
+      captureLiveBtn: "📸 Ya Fọ́tò Live",
+      registerNewNowBtn: "REGISTER NEW NOW",
+      signInTitle: "SIGN IN (Oṣìṣẹ́ & Ọ̀gá)",
+      lblLoginRegCode: "1. Registration Code:",
+      lblLoginPass: "2. Access Password / Login Password:",
+      submitSignInBtn: "Wọlé Sínú Dashboard",
+      openResetPassBtn: "Reset Password (OTP sí WhatsApp)",
+      lblServiceType: "Yan Iru Iṣẹ́:",
+      lblCustPhone: "Nọ́ǹbà Fóònù Oníbàárà (11 digits):",
+      lblSelectPlan: "Yan Plan / Iye:",
+      lblSaleAmt: "Iye Owó:",
+      lblPayMethod: "Ọ̀nà Ìsanwó:",
+      executeSaleBtn: "Ta Ọjà Báyìí (Auto-Deliver)",
+      langSwitchedMsg: "Èdè Yorùbá ti ṣiṣẹ́ ní kíkún lórí SKY DAEMA."
+    },
+    en: {
+      htmlLang: "en",
+      langSwitcherLabel: "🌐 LANGUAGE SWITCHER ENGINE (YORÙBÁ & ENGLISH):",
+      welcomeBanner: "Welcome • SKY DAEMA Enterprise Network",
+      ogaBanner: "OGA DASHBOARD • SKY DAEMA",
+      workerBanner: "WORKER DASHBOARD • SKY DAEMA",
+      welcomeTitle: "Welcome to SKY DAEMA",
+      welcomeFullName: "SKY DATA AIRTIME ENTERPRISE MASTER APP",
+      welcomeDesc: "Tap <strong>☰ Menu</strong> or use the buttons below to register or sign in.",
+      quickNewWorkerBtn: "NEW WORKERS / REGISTER",
+      quickSignInBtn: "SIGN IN",
+      udmNewWorkersBtn: "1. NEW WORKERS / REGISTER",
+      udmSignInBtn: "2. SIGN IN (Worker & Oga Dashboard)",
+      udmWelcomeBtn: "🏠 Back to Welcome Page",
+      udmLogoutBtn: "🚪 Sign Out",
+      regTitle: "New Registration (Worker / Oga)",
+      lblNwRegCode: "1. Registration Code (Oga: SKY-OGA-2026):",
+      lblNwEnginePass: "2. Access / Engine Password (Oga: SkyOga#2026!):",
+      lblNwCreatePass: "3. Create Your Login Password:",
+      lblLiveCam: "4. Live Camera:",
+      turnOnCamBtn: "🎥 Turn On Camera",
+      captureLiveBtn: "📸 Capture Live Photo",
+      registerNewNowBtn: "REGISTER NEW NOW",
+      signInTitle: "SIGN IN (Worker & Oga)",
+      lblLoginRegCode: "1. Registration Code:",
+      lblLoginPass: "2. Access Password / Login Password:",
+      submitSignInBtn: "Sign In to Dashboard",
+      openResetPassBtn: "Reset Password (OTP via WhatsApp)",
+      lblServiceType: "Select Service Type:",
+      lblCustPhone: "Customer Phone Number (11 digits):",
+      lblSelectPlan: "Select Plan / Amount:",
+      lblSaleAmt: "Amount:",
+      lblPayMethod: "Payment Method:",
+      executeSaleBtn: "Sell Now (Auto-Deliver)",
+      langSwitchedMsg: "English Language is now active across SKY DAEMA."
+    }
+  };
+
+  const PREFIX_MAP = {
+    "0803": "mtn", "0806": "mtn", "0703": "mtn", "0706": "mtn",
+    "0813": "mtn", "0816": "mtn", "0810": "mtn", "0814": "mtn",
+    "0903": "mtn", "0906": "mtn", "0913": "mtn", "0916": "mtn", "0704": "mtn",
+    "0802": "airtel", "0808": "airtel", "0708": "airtel", "0812": "airtel",
+    "0701": "airtel", "0902": "airtel", "0901": "airtel", "0904": "airtel", "0907": "airtel", "0912": "airtel",
+    "0805": "glo", "0807": "glo", "0705": "glo", "0815": "glo", "0811": "glo", "0905": "glo", "0915": "glo",
+    "0809": "9mobile", "0817": "9mobile", "0818": "9mobile", "0909": "9mobile", "0908": "9mobile"
+  };
+
+  function defaultDB() {
+    return {
+      language: "yo",
+      capital: 5000,
+      renderAppLink: "",
+      monnifyConfig: {
+        apiKey: "",
+        contractCode: "",
+        backendUrl: "",
+        backendSecret: ""
+      },
+      oga: {
+        ...OGA_CREDENTIALS,
+        loginPassword: null,
+        registered: false,
+        livePhoto: null
+      },
+      issuedWorkers: [],
+      catalog: {
+        mtn: {
+          data: [
+            { id: "mtn-500", name: "500MB SME", price: 250, stock: 20 },
+            { id: "mtn-1gb", name: "1GB SME", price: 450, stock: 20 },
+            { id: "mtn-2gb", name: "2GB SME", price: 900, stock: 15 }
+          ],
+          airtime: [
+            { id: "mtn-a100", name: "₦100", price: 100, stock: 40 },
+            { id: "mtn-a200", name: "₦200", price: 200, stock: 30 },
+            { id: "mtn-a500", name: "₦500", price: 500, stock: 20 }
+          ]
+        },
+        airtel: {
+          data: [{ id: "air-1gb", name: "1GB CG", price: 450, stock: 15 }],
+          airtime: [{ id: "air-a100", name: "₦100", price: 100, stock: 25 }]
+        },
+        glo: {
+          data: [{ id: "glo-1gb", name: "1GB CG", price: 420, stock: 15 }],
+          airtime: [{ id: "glo-a100", name: "₦100", price: 100, stock: 25 }]
+        },
+        "9mobile": {
+          data: [{ id: "9m-1gb", name: "1GB SME", price: 350, stock: 15 }],
+          airtime: [{ id: "9m-a100", name: "₦100", price: 100, stock: 25 }]
+        }
+      },
+      salesLogs: [],
+      statements: [],
+      messages: [],
+      calcHistory: []
+    };
+  }
+
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (!raw) return defaultDB();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultDB(),
+        ...parsed,
+        oga: {
+          ...defaultDB().oga,
+          ...(parsed.oga || {}),
+          regCode: OGA_CREDENTIALS.regCode,
+          accessPassword: OGA_CREDENTIALS.accessPassword
+        },
+        monnifyConfig: { ...defaultDB().monnifyConfig, ...(parsed.monnifyConfig || {}) }
+      };
+    } catch (e) {
+      return defaultDB();
+    }
+  }
+
+  let DB = loadDB();
+  let currentUser = null;
+  let cashPaymentMode = false;
+  let activeService = "data";
+  let activeNetwork = "mtn";
+  let selectedPlan = DB.catalog.mtn.data[0];
+  let capturedLivePhoto = null;
+  let camStream = null;
+  let lastGeneratedWorker = null;
+  let backendConnected = false;
+
+  const statusBox = document.getElementById("statusBox");
+
+  function updateBackendPill() {
+    const pill = document.getElementById("backendStatusPill");
+    const hasUrl = Boolean((DB.monnifyConfig && DB.monnifyConfig.backendUrl || "").trim());
+    if (hasUrl && backendConnected) {
+      pill.textContent = "Backend Connected (Live)";
+      pill.className = "sync-pill online";
+    } else if (hasUrl) {
+      pill.textContent = "Backend URL Set (Checking...)";
+      pill.className = "sync-pill";
+    } else {
+      pill.textContent = "Local Mode (Set Backend URL)";
+      pill.className = "sync-pill";
+    }
+  }
+
+  function purgeExpiredCalcStorage() {
+    const now = Date.now();
+    DB.calcHistory = (DB.calcHistory || []).filter(item => (now - Number(item.createdAt || 0)) < NINETY_DAYS_MS);
+  }
+
+  function saveDB() {
+    purgeExpiredCalcStorage();
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+    } catch (e) {}
+  }
+
+  function setStatus(msg, color = "#0f294a") {
+    statusBox.style.color = color;
+    statusBox.innerText = msg;
+  }
+
+  function guardBtn(btn, fn) {
+    if (!btn) return;
+    btn.onclick = async (e) => {
+      try {
+        await fn(e);
+      } catch (err) {
+        setStatus("Àṣìṣe ṣẹlẹ̀ lórí bọ́tìnì.", "#dc2626");
+      }
+    };
+  }
+
+  function applyLanguageEngine(lang, showNotice = false) {
+    const chosen = (lang === "en") ? "en" : "yo";
+    DB.language = chosen;
+    document.documentElement.lang = I18N[chosen].htmlLang;
+
+    const dict = I18N[chosen];
+    Object.keys(dict).forEach((key) => {
+      if (key === "htmlLang" || key === "langSwitchedMsg") return;
+      const el = document.getElementById(key);
+      if (!el) return;
+      if (key === "welcomeDesc") {
+        el.innerHTML = dict[key];
+      } else {
+        el.innerText = dict[key];
+      }
+    });
+
+    if (!currentUser) {
+      document.getElementById("roleBanner").innerText = dict.welcomeBanner;
+    } else if (currentUser.role === "oga") {
+      document.getElementById("roleBanner").innerText = dict.ogaBanner;
+    } else {
+      document.getElementById("roleBanner").innerText = dict.workerBanner;
+    }
+
+    document.getElementById("langYoBtn").classList.toggle("active", chosen === "yo");
+    document.getElementById("langEnBtn").classList.toggle("active", chosen === "en");
+
+    saveDB();
+    if (showNotice) {
+      setStatus(dict.langSwitchedMsg, "#0284c7");
+    }
+  }
+
+  function evalSafeMath(expr) {
+    const tokens = expr.replace(/\s+/g, "").match(/(\d+(?:\.\d+)?|[+\-*/()])/g);
+    if (!tokens || tokens.join("") !== expr.replace(/\s+/g, "")) {
+      throw new Error("Invalid expression");
+    }
+    const output = [];
+    const ops = [];
+    const prec = { "+": 1, "-": 1, "*": 2, "/": 2 };
+
+    for (const t of tokens) {
+      if (/^\d+(?:\.\d+)?$/.test(t)) {
+        output.push(Number(t));
+      } else if ("+-*/".includes(t)) {
+        while (ops.length && ops[ops.length - 1] !== "(" && prec[ops[ops.length - 1]] >= prec[t]) {
+          output.push(ops.pop());
+        }
+        ops.push(t);
+      } else if (t === "(") {
+        ops.push(t);
+      } else if (t === ")") {
+        while (ops.length && ops[ops.length - 1] !== "(") {
+          output.push(ops.pop());
+        }
+        if (!ops.length) throw new Error("Mismatched parens");
+        ops.pop();
+      }
+    }
+    while (ops.length) {
+      const op = ops.pop();
+      if (op === "(") throw new Error("Mismatched parens");
+      output.push(op);
+    }
+
+    const stack = [];
+    for (const item of output) {
+      if (typeof item === "number") {
+        stack.push(item);
+      } else {
+        const b = stack.pop();
+        const a = stack.pop();
+        if (a === undefined || b === undefined) throw new Error("Bad syntax");
+        if (item === "+") stack.push(a + b);
+        if (item === "-") stack.push(a - b);
+        if (item === "*") stack.push(a * b);
+        if (item === "/") {
+          if (b === 0) throw new Error("Division by zero");
+          stack.push(a / b);
+        }
+      }
+    }
+    if (stack.length !== 1 || !Number.isFinite(stack[0])) throw new Error("Invalid result");
+    return stack[0];
+  }
+
+  function getBackendBaseUrl() {
+    return ((DB.monnifyConfig && DB.monnifyConfig.backendUrl) || "").trim().replace(/\/+$/, "");
+  }
+
+  function buildBackendHeaders() {
+    const headers = { "Content-Type": "application/json" };
+    const secret = ((DB.monnifyConfig && DB.monnifyConfig.backendSecret) || "").trim();
+    if (secret) headers["x-sky-api-key"] = secret;
+    return headers;
+  }
+
+  async function apiRequest(method, path, payload = null) {
+    const baseUrl = getBackendBaseUrl();
+    if (!baseUrl) return null;
+    try {
+      const opts = {
+        method,
+        headers: buildBackendHeaders()
+      };
+      if (payload !== null && method !== "GET") {
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(`${baseUrl}${path}`, opts);
+      backendConnected = res.ok;
+      updateBackendPill();
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      backendConnected = false;
+      updateBackendPill();
+      return null;
+    }
+  }
+
+  function apiPost(path, payload) {
+    return apiRequest("POST", path, payload);
+  }
+
+  async function syncStateFromBackend() {
+    const remote = await apiRequest("GET", "/api/state");
+    if (!remote || typeof remote !== "object") return false;
+
+    if (remote.oga) {
+      DB.oga = {
+        ...DB.oga,
+        ...remote.oga,
+        regCode: OGA_CREDENTIALS.regCode,
+        accessPassword: OGA_CREDENTIALS.accessPassword
+      };
+    }
+    if (Array.isArray(remote.issuedWorkers)) {
+      DB.issuedWorkers = remote.issuedWorkers;
+    }
+    if (remote.catalog && typeof remote.catalog === "object") {
+      DB.catalog = remote.catalog;
+    }
+    if (Array.isArray(remote.salesLogs)) {
+      DB.salesLogs = remote.salesLogs;
+    }
+    if (Array.isArray(remote.statements)) {
+      DB.statements = remote.statements;
+    }
+    if (Array.isArray(remote.messages)) {
+      DB.messages = remote.messages;
+    }
+    if (typeof remote.capital === "number") {
+      DB.capital = remote.capital;
+    }
+    if (typeof remote.renderAppLink === "string" && remote.renderAppLink) {
+      DB.renderAppLink = remote.renderAppLink;
+    }
+
+    saveDB();
+    renderSalePlans();
+    return true;
+  }
+
+  // Language Switcher Buttons
+  guardBtn(document.getElementById("langYoBtn"), () => applyLanguageEngine("yo", true));
+  guardBtn(document.getElementById("langEnBtn"), () => applyLanguageEngine("en", true));
+
+  document.querySelectorAll(".eye-btn").forEach(btn => {
+    guardBtn(btn, () => {
+      const inp = document.getElementById(btn.dataset.target);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.innerText = show ? "Hide" : "Show";
+    });
+  });
+
+  const allViews = [
+    "welcomeView", "newWorkerView", "signInView", "salesDashboardView",
+    "workerRemitView", "workerMessageView", "workerCalculatorView",
+    "ogaStatementView", "ogaRegFormView", "ogaReconcileView",
+    "ogaMonnifyCfgView", "ogaStockView", "ogaRegEngineView", "ogaMessagesP2PView"
+  ];
+
+  function stopLiveCamera() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+  }
+
+  function showView(viewId) {
+    if (viewId !== "newWorkerView") stopLiveCamera();
+    allViews.forEach(id => document.getElementById(id).classList.add("hidden"));
+    document.getElementById("rightUdmDrawer").classList.add("hidden");
+    document.getElementById("leftUdmDrawer").classList.add("hidden");
+    document.getElementById(viewId).classList.remove("hidden");
+  }
+
+  guardBtn(document.getElementById("rightUdmBtn"), () => {
+    document.getElementById("rightUdmDrawer").classList.toggle("hidden");
+  });
+
+  guardBtn(document.getElementById("leftUdmBtn"), () => {
+    document.getElementById("leftUdmDrawer").classList.toggle("hidden");
+  });
+
+  async function turnOnLiveCamera() {
+    const video = document.getElementById("liveCamVideo");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("Browser yìí kò ní àtìlẹ́yìn fún Camera.", "#dc2626");
+      return;
+    }
+    try {
+      stopLiveCamera();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "user" } },
+        audio: false
+      });
+      camStream = stream;
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+      setStatus("Live Camera ti tàn! Tẹ 'Ya Fọ́tò Live'.", "#16a34a");
+    } catch (e) {
+      setStatus(`Camera kò ṣí (${e.name || "Error"}). Rí i dájú pé HTTPS ni link rẹ̀ àti pé o gba ààyè.`, "#dc2626");
+    }
+  }
+
+  function goNewWorkers() {
+    capturedLivePhoto = null;
+    document.getElementById("liveCamPreview").classList.add("hidden");
+    showView("newWorkerView");
+    turnOnLiveCamera();
+  }
+
+  guardBtn(document.getElementById("turnOnCamBtn"), turnOnLiveCamera);
+  guardBtn(document.getElementById("udmNewWorkersBtn"), goNewWorkers);
+  guardBtn(document.getElementById("quickNewWorkerBtn"), goNewWorkers);
+  guardBtn(document.getElementById("udmSignInBtn"), () => showView("signInView"));
+  guardBtn(document.getElementById("quickSignInBtn"), () => showView("signInView"));
+
+  guardBtn(document.getElementById("udmWelcomeBtn"), () => {
+    showView("welcomeView");
+    setStatus("O wà ní Welcome Page.", "#0284c7");
+  });
+
+  guardBtn(document.getElementById("udmLogoutBtn"), () => {
+    currentUser = null;
+    cashPaymentMode = false;
+    document.getElementById("dashboardSubBar").classList.add("hidden");
+    applyLanguageEngine(DB.language, false);
+    showView("welcomeView");
+    setStatus("O ti jáde.", "#0f294a");
+  });
+
+  guardBtn(document.getElementById("captureLiveBtn"), () => {
+    const video = document.getElementById("liveCamVideo");
+    const canvas = document.getElementById("liveCamCanvas");
+    const img = document.getElementById("liveCamPreview");
+    if (!camStream || !video.videoWidth) {
+      setStatus("Tàn Camera ní àkọ́kọ́.", "#dc2626");
+      return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    capturedLivePhoto = canvas.toDataURL("image/jpeg", 0.75);
+    img.src = capturedLivePhoto;
+    img.classList.remove("hidden");
+    setStatus("A ti ya fọ́tò Live!", "#16a34a");
+  });
+
+  guardBtn(document.getElementById("registerNewNowBtn"), async () => {
+    const regCode = document.getElementById("nwRegCode").value.trim().toUpperCase();
+    const engPass = document.getElementById("nwEnginePass").value.trim();
+    const loginPass = document.getElementById("nwCreatePass").value.trim();
+
+    if (!regCode || !engPass || !loginPass) {
+      setStatus("Fọwọ́ sí gbogbo ààyè kí o tó forúkọsílẹ̀.", "#dc2626");
+      return;
+    }
+    if (!capturedLivePhoto) {
+      setStatus("Ya fọ́tò Live ní àkọ́kọ́.", "#dc2626");
+      return;
+    }
+
+    if (regCode === DB.oga.regCode && engPass === DB.oga.accessPassword) {
+      DB.oga.loginPassword = loginPass;
+      DB.oga.registered = true;
+      DB.oga.livePhoto = capturedLivePhoto;
+      DB.statements.unshift({
+        id: "ST-" + Date.now(),
+        type: "OGA_REG",
+        text: `Ọ̀gá (${DB.oga.regCode}) forúkọsílẹ̀ pẹ̀lú Live Photo.`,
+        timestamp: new Date().toISOString()
+      });
+
+      const backendResp = await apiPost("/api/auth/register", {
+        regCode,
+        accessCode: engPass,
+        loginPassword: loginPass,
+        livePhoto: capturedLivePhoto
+      });
+
+      saveDB();
+      setStatus(backendResp ? "Aṣeyọri! Ó wọlé sí Backend & App." : "Aṣeyọri! Forúkọsílẹ̀ Ọ̀gá parí. Wọlé báyìí.", "#16a34a");
+      setTimeout(() => showView("signInView"), 700);
+      return;
+    }
+
+    const worker = DB.issuedWorkers.find(w => w.regCode.toUpperCase() === regCode && w.enginePassword === engPass);
+    if (!worker) {
+      setStatus("Registration Code tàbí Access Password kò tọ́.", "#dc2626");
+      return;
+    }
+
+    worker.loginPassword = loginPass;
+    worker.registered = true;
+    worker.livePhoto = capturedLivePhoto;
+    DB.statements.unshift({
+      id: "ST-" + Date.now(),
+      type: "WORKER_REG",
+      text: `Worker ${worker.name} (${worker.regCode}) forúkọsílẹ̀ pẹ̀lú Live Photo.`,
+      timestamp: new Date().toISOString()
+    });
+
+    await apiPost("/api/auth/register", {
+      regCode,
+      accessCode: engPass,
+      loginPassword: loginPass,
+      livePhoto: capturedLivePhoto
+    });
+
+    saveDB();
+    setStatus("Aṣeyọri! Worker ti forúkọsílẹ̀.", "#16a34a");
+    setTimeout(() => showView("signInView"), 700);
+  });
+
+  function enterDashboard(role, userObj) {
+    currentUser = { role, data: userObj };
+    cashPaymentMode = false;
+    document.getElementById("dashboardSubBar").classList.remove("hidden");
+    document.getElementById("activeUserTag").innerText = `${userObj.name} (${userObj.regCode})`;
+    applyLanguageEngine(DB.language, false);
+    document.getElementById("workerMenuItems").classList.toggle("hidden", role !== "worker");
+    document.getElementById("ogaMenuItems").classList.toggle("hidden", role !== "oga");
+
+    document.getElementById("dashUserName").innerText = `Orúkọ / Name: ${userObj.name}`;
+    document.getElementById("dashUserCode").innerText = `Registration Code: ${userObj.regCode}`;
+    document.getElementById("dashPermanentAcct").innerText = userObj.monnifyAccount;
+    document.getElementById("cashModeBanner").classList.add("hidden");
+    document.getElementById("normalPaymentControls").classList.remove("hidden");
+
+    renderSalePlans();
+    showView("salesDashboardView");
+  }
+
+  guardBtn(document.getElementById("submitSignInBtn"), async () => {
+    const code = document.getElementById("loginRegCode").value.trim().toUpperCase();
+    const pass = document.getElementById("loginCreateCode").value.trim();
+
+    if (!code || !pass) {
+      setStatus("Tẹ Registration Code àti Password.", "#dc2626");
+      return;
+    }
+
+    await apiPost("/api/auth/login", { regCode: code, password: pass });
+
+    const ogaOk = code === DB.oga.regCode && (pass === DB.oga.accessPassword || (DB.oga.loginPassword && pass === DB.oga.loginPassword));
+    if (ogaOk) {
+      enterDashboard("oga", DB.oga);
+      setStatus("Kaabọ sí Dashboard Ọ̀gá!", "#16a34a");
+      return;
+    }
+
+    const worker = DB.issuedWorkers.find(w => w.regCode.toUpperCase() === code);
+    if (worker && (pass === worker.enginePassword || (worker.loginPassword && pass === worker.loginPassword))) {
+      enterDashboard("worker", worker);
+      setStatus(`Kaabọ, ${worker.name}!`, "#16a34a");
+      return;
+    }
+
+    setStatus("Registration Code tàbí Password kò tọ́.", "#dc2626");
+  });
+
+  let activeOtp = null;
+  guardBtn(document.getElementById("openResetPassBtn"), () => {
+    document.getElementById("resetPassBox").classList.toggle("hidden");
+  });
+
+  guardBtn(document.getElementById("sendWhatsappOtpBtn"), async () => {
+    const code = document.getElementById("resetRegCode").value.trim().toUpperCase();
+    const wa = document.getElementById("resetWhatsapp").value.trim();
+    if (!code || !/^[0-9]{11}$/.test(wa)) {
+      setStatus("Tẹ Registration Code àti WhatsApp number (11 digits).", "#dc2626");
+      return;
+    }
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    activeOtp = { regCode: code, whatsapp: wa, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
+
+    await apiPost("/api/auth/send-otp", { regCode: code, whatsapp: wa, otp });
+
+    window.open(`https://wa.me/234${wa.slice(1)}?text=${encodeURIComponent(`SKY DAEMA OTP: ${otp} fun ${code}`)}`, "_blank");
+    document.getElementById("otpVerifyArea").classList.remove("hidden");
+    setStatus(`A ti fi OTP (${otp}) sí WhatsApp. Tẹ OTP kí o sì yan password tuntun.`, "#0284c7");
+  });
+
+  guardBtn(document.getElementById("confirmResetPassBtn"), async () => {
+    const entered = document.getElementById("otpCodeInput").value.trim();
+    const newPass = document.getElementById("newResetPassword").value.trim();
+    if (!activeOtp || Date.now() > activeOtp.expiresAt || entered !== activeOtp.otp) {
+      setStatus("OTP kò tọ́ tàbí ó ti parí.", "#dc2626");
+      return;
+    }
+    if (newPass.length < 4) {
+      setStatus("Password gbọdọ̀ kéré jù lẹ́tà 4.", "#dc2626");
+      return;
+    }
+
+    await apiPost("/api/auth/reset-password", { regCode: activeOtp.regCode, newPassword: newPass });
+
+    if (activeOtp.regCode === DB.oga.regCode) {
+      DB.oga.loginPassword = newPass;
+      DB.oga.accessPassword = newPass;
+    } else {
+      const w = DB.issuedWorkers.find(item => item.regCode.toUpperCase() === activeOtp.regCode);
+      if (!w) {
+        setStatus("A kò rí Registration Code yìí.", "#dc2626");
+        return;
+      }
+      w.loginPassword = newPass;
+    }
+    activeOtp = null;
+    saveDB();
+    document.getElementById("resetPassBox").classList.add("hidden");
+    setStatus("Password tuntun ti wà ní ìpamọ́!", "#16a34a");
+  });
+
+  const salePhoneInput = document.getElementById("salePhoneInput");
+  salePhoneInput.addEventListener("input", () => {
+    const clean = salePhoneInput.value.replace(/\D/g, "");
+    salePhoneInput.value = clean;
+    if (clean.length >= 4) {
+      const net = PREFIX_MAP[clean.slice(0, 4)];
+      if (net && DB.catalog[net]) {
+        activeNetwork = net;
+        document.getElementById("saleNetTag").innerText = net.toUpperCase();
+        selectedPlan = (DB.catalog[net][activeService] || [])[0] || null;
+        renderSalePlans();
+      }
+    }
+  });
+
+  guardBtn(document.getElementById("srvDataBtn"), () => {
+    activeService = "data";
+    document.getElementById("srvDataBtn").classList.add("selected");
+    document.getElementById("srvAirtimeBtn").classList.remove("selected");
+    selectedPlan = (DB.catalog[activeNetwork].data || [])[0] || null;
+    renderSalePlans();
+  });
+
+  guardBtn(document.getElementById("srvAirtimeBtn"), () => {
+    activeService = "airtime";
+    document.getElementById("srvAirtimeBtn").classList.add("selected");
+    document.getElementById("srvDataBtn").classList.remove("selected");
+    selectedPlan = (DB.catalog[activeNetwork].airtime || [])[0] || null;
+    renderSalePlans();
+  });
+
+  function renderSalePlans() {
+    const grid = document.getElementById("salePlansGrid");
+    const items = (DB.catalog[activeNetwork] && DB.catalog[activeNetwork][activeService]) || [];
+    grid.innerHTML = "";
+    if (!items.length) {
+      selectedPlan = null;
+      document.getElementById("saleAmountLocked").value = "₦0";
+      return;
+    }
+    if (!selectedPlan || !items.some(i => i.id === selectedPlan.id)) {
+      selectedPlan = items[0];
+    }
+    items.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "plan-card" + (selectedPlan && selectedPlan.id === item.id ? " selected" : "");
+      div.innerHTML = `<div style="font-weight:800; font-size:12px;">${item.name}</div><div style="color:#0284c7; font-weight:bold;">₦${item.price}</div><small>Stock: ${item.stock}</small>`;
+      div.onclick = () => {
+        selectedPlan = item;
+        renderSalePlans();
+      };
+      grid.appendChild(div);
+    });
+    document.getElementById("saleAmountLocked").value = `₦${Number(selectedPlan.price).toLocaleString()}`;
+  }
+
+  function enableCashMode() {
+    if (!currentUser) return;
+    cashPaymentMode = true;
+    showView("salesDashboardView");
+    document.getElementById("cashModeBanner").classList.remove("hidden");
+    document.getElementById("normalPaymentControls").classList.add("hidden");
+    setStatus("CASH PAYMENT MODE ti ṣíṣẹ́.", "#16a34a");
+  }
+
+  guardBtn(document.getElementById("wBtnCashPayment"), enableCashMode);
+  guardBtn(document.getElementById("oBtnCashPayment"), enableCashMode);
+
+  function triggerMonnify(amount, phone, method) {
+    return new Promise((resolve) => {
+      const apiKey = (DB.monnifyConfig.apiKey || "").trim();
+      const contractCode = (DB.monnifyConfig.contractCode || "").trim();
+      if (!apiKey || !contractCode || typeof MonnifySDK === "undefined") {
+        resolve({ unconfigured: true });
+        return;
+      }
+      MonnifySDK.initialize({
+        amount: Number(amount),
+        currency: "NGN",
+        reference: "SKYDAEMA-" + Date.now(),
+        customerName: currentUser.data.name,
+        customerEmail: "sales@skydaema.ng",
+        customerMobileNumber: phone,
+        apiKey,
+        contractCode,
+        paymentDescription: `SKY DAEMA ${activeNetwork.toUpperCase()} ${selectedPlan.name}`,
+        paymentMethods: method === "card" ? ["CARD"] : ["ACCOUNT_TRANSFER", "CARD"],
+        onComplete: (res) => resolve({ paid: true, res }),
+        onClose: () => resolve({ cancelled: true })
+      });
+    });
+  }
+
+  guardBtn(document.getElementById("executeSaleBtn"), async () => {
+    if (!currentUser) {
+      setStatus("Jọwọ Sign In ní àkọ́kọ́.", "#dc2626");
+      return;
+    }
+    const phone = salePhoneInput.value.trim();
+    if (!/^[0-9]{11}$/.test(phone)) {
+      setStatus("Nọ́ǹbà fóònù gbọdọ̀ jẹ́ 11 digits.", "#dc2626");
+      return;
+    }
+    if (!selectedPlan || Number(selectedPlan.stock) <= 0) {
+      setStatus("Stock ti tán.", "#dc2626");
+      return;
+    }
+
+    const amount = Number(selectedPlan.price);
+    const payType = cashPaymentMode ? "CASH_PAYMENT" : document.getElementById("salePayMethod").value.toUpperCase();
+
+    let paymentRef = "CASH-" + Date.now();
+    if (!cashPaymentMode) {
+      const mRes = await triggerMonnify(amount, phone, document.getElementById("salePayMethod").value);
+      if (mRes.cancelled) {
+        setStatus("A fagi lé ìsanwó Monnify.", "#d97706");
+        return;
+      }
+      if (mRes.paid && mRes.res && mRes.res.paymentReference) {
+        paymentRef = mRes.res.paymentReference;
+      }
+    }
+
+    const payload = {
+      phone,
+      network: activeNetwork,
+      service: activeService,
+      planId: selectedPlan.id,
+      planName: selectedPlan.name,
+      amount,
+      paymentType: payType,
+      paymentRef,
+      actorCode: currentUser.data.regCode,
+      actorName: currentUser.data.name,
+      actorRole: currentUser.role
+    };
+
+    const backendRes = await apiPost("/api/vtu/deliver", payload);
+
+    selectedPlan.stock = Math.max(0, Number(selectedPlan.stock) - 1);
+    const nowIso = new Date().toISOString();
+    DB.salesLogs.unshift({ id: "SALE-" + Date.now(), ...payload, timestamp: nowIso });
+
+    if (currentUser.role === "worker" && payType === "CASH_PAYMENT") {
+      const w = DB.issuedWorkers.find(item => item.regCode === currentUser.data.regCode);
+      if (w) w.cashSoldToday = Number(w.cashSoldToday || 0) + amount;
+    }
+
+    DB.statements.unshift({
+      id: "ST-" + Date.now(),
+      type: payType,
+      text: `${payload.actorName} (${payload.actorCode}) tà ${payload.network.toUpperCase()} ${payload.planName} ₦${amount.toLocaleString()} sí ${phone} [${payType}].`,
+      timestamp: nowIso
+    });
+
+    saveDB();
+    renderSalePlans();
+
+    if (backendRes && backendRes.success) {
+      setStatus(`Aṣeyọri! Backend ti fi ${selectedPlan.name} ránṣẹ́ sí ${phone}.`, "#16a34a");
+    } else {
+      setStatus(`Ìtajà ₦${amount.toLocaleString()} sí ${phone} ti wà ní àkọsílẹ̀ (so Backend URL fún auto-delivery gidi).`, "#0284c7");
+    }
+  });
+
+  function runSettlementScheduleCheck() {
+    const now = new Date();
+    const hour = now.getHours();
+    const min = now.getMinutes();
+    const dayKey = now.toDateString();
+
+    DB.issuedWorkers.forEach(w => {
+      if (w.lastScheduleDay !== dayKey) {
+        w.lastScheduleDay = dayKey;
+        w.settled9pmToday = false;
+        w.debtFlagged1130pm = false;
+      }
+      const sold = Number(w.cashSoldToday || 0);
+      const rem = Number(w.cashRemittedToday || 0);
+      const unpaid = Math.max(0, sold - rem);
+
+      if ((hour > 21 || (hour === 21 && min >= 0)) && unpaid > 0 && !w.settled9pmToday) {
+        w.settled9pmToday = true;
+        DB.statements.unshift({
+          id: "S9-" + w.regCode + "-" + dayKey,
+          type: "9PM_REMINDER",
+          text: `9:00 PM: ${w.name} (${w.regCode}) yẹ kí ó san ₦${unpaid.toLocaleString()} wọlé sí Monnify (${w.monnifyAccount}).`,
+          timestamp: now.toISOString()
+        });
+      }
+
+      if ((hour > 23 || (hour === 23 && min >= 30)) && unpaid > 0 && !w.debtFlagged1130pm) {
+        w.debtFlagged1130pm = true;
+        w.priorBalanceOwed = Number(w.priorBalanceOwed || 0) + unpaid;
+        w.cashSoldToday = 0;
+        w.cashRemittedToday = 0;
+        DB.statements.unshift({
+          id: "D1130-" + w.regCode + "-" + dayKey,
+          type: "1130PM_DEBT",
+          text: `11:30 PM GBÈSÈ: ₦${unpaid.toLocaleString()} di gbèsè fún ${w.name} (${w.regCode}). Àpapọ̀ gbèsè: ₦${Number(w.priorBalanceOwed).toLocaleString()}.`,
+          timestamp: now.toISOString()
+        });
+      }
+    });
+    saveDB();
+  }
+
+  function applyRemittance(regCode, amt) {
+    const w = DB.issuedWorkers.find(i => i.regCode === regCode);
+    if (!w || amt <= 0) return;
+    let rem = Number(amt);
+    const prior = Number(w.priorBalanceOwed || 0);
+    if (prior > 0) {
+      const used = Math.min(prior, rem);
+      w.priorBalanceOwed = prior - used;
+      rem -= used;
+    }
+    if (rem > 0) w.cashRemittedToday = Number(w.cashRemittedToday || 0) + rem;
+
+    DB.statements.unshift({
+      id: "REM-" + Date.now(),
+      type: "REMIT",
+      text: `${w.name} (${w.regCode}) san ₦${Number(amt).toLocaleString()} wọlé sí Monnify (${w.monnifyAccount}). Gbèsè tó kù: ₦${Number(w.priorBalanceOwed).toLocaleString()}.`,
+      timestamp: new Date().toISOString()
+    });
+    saveDB();
+  }
+
+  function renderWorkerRemit() {
+    if (!currentUser || currentUser.role !== "worker") return;
+    const w = DB.issuedWorkers.find(i => i.regCode === currentUser.data.regCode) || currentUser.data;
+    const owed = Number(w.priorBalanceOwed || 0);
+    const sold = Number(w.cashSoldToday || 0);
+    const rem = Number(w.cashRemittedToday || 0);
+    const unrem = Math.max(0, sold - rem);
+    document.getElementById("remitSummaryBox").innerHTML = `
+      <div>Monnify Acct: <strong>${w.monnifyAccount}</strong></div>
+      <div style="font-size:12px; margin-top:4px;">Gbèsè Àtijọ́: <strong>₦${owed.toLocaleString()}</strong></div>
+      <div style="font-size:12px;">Cash Tà Lónìí: ₦${sold.toLocaleString()} • Tí A San: ₦${rem.toLocaleString()}</div>
+      <div style="font-size:12px; color:#fbbf24;">Àpapọ̀ Tí Ó Yẹ Kí A San: ₦${(owed + unrem).toLocaleString()}</div>
+    `;
+  }
+
+  guardBtn(document.getElementById("wBtnRemitCash"), () => {
+    renderWorkerRemit();
+    showView("workerRemitView");
+  });
+
+  guardBtn(document.getElementById("submitRemitBtn"), async () => {
+    if (!currentUser || currentUser.role !== "worker") return;
+    const amt = Number(document.getElementById("remitAmountInput").value);
+    if (!amt || amt <= 0) {
+      setStatus("Tẹ iye owó to tọ.", "#dc2626");
+      return;
+    }
+    await apiPost("/api/remit", { regCode: currentUser.data.regCode, amount: amt });
+    applyRemittance(currentUser.data.regCode, amt);
+    document.getElementById("remitAmountInput").value = "";
+    renderWorkerRemit();
+    setStatus(`A ti gba ìsanwó ₦${amt.toLocaleString()} wọlé!`, "#16a34a");
+  });
+
+  guardBtn(document.getElementById("wBtnMessageOga"), () => showView("workerMessageView"));
+  guardBtn(document.getElementById("sendMsgToOgaBtn"), async () => {
+    if (!currentUser) return;
+    const text = document.getElementById("wMsgText").value.trim();
+    if (!text) return;
+    await apiPost("/api/messages", { from: currentUser.data.regCode, to: "OGA", text });
+    DB.messages.unshift({ id: "MSG-" + Date.now(), from: `${currentUser.data.name} (${currentUser.data.regCode})`, to: "Ọ̀GÁ", text, timestamp: new Date().toLocaleString() });
+    document.getElementById("wMsgText").value = "";
+    saveDB();
+    setStatus("A ti fi message ránṣẹ́ sí Ọ̀gá!", "#16a34a");
+  });
+
+  function renderCalc() {
+    const box = document.getElementById("calcHistoryList");
+    box.innerHTML = (DB.calcHistory || []).map(c =>
+      `<div class="log-row"><strong>${c.expr}</strong> = <strong>₦${Number(c.result).toLocaleString()}</strong> <small>(${new Date(c.createdAt).toLocaleDateString()})</small></div>`
+    ).join("") || "<p>Ko si ìṣirò (90 days).</p>";
+  }
+
+  guardBtn(document.getElementById("wBtnCalculator"), () => {
+    renderCalc();
+    showView("workerCalculatorView");
+  });
+
+  guardBtn(document.getElementById("runCalcBtn"), () => {
+    const expr = document.getElementById("calcExpression").value.trim();
+    try {
+      const result = evalSafeMath(expr);
+      document.getElementById("calcResultDisplay").innerText = `Àbájáde: ₦${Number(result).toLocaleString()}`;
+      DB.calcHistory.unshift({ expr, result, createdAt: Date.now() });
+      saveDB();
+      renderCalc();
+    } catch (e) {
+      setStatus("Ìṣirò kò tọ́ (lo +, -, *, / àti nọ́ǹbà nìkan).", "#dc2626");
+    }
+  });
+
+  guardBtn(document.getElementById("oBtnStatement"), () => {
+    document.getElementById("statementList").innerHTML = (DB.statements || []).map(s =>
+      `<div class="log-row"><strong>[${s.type}]</strong> ${s.text}</div>`
+    ).join("") || "<p>Ko si statement sibẹ.</p>";
+    showView("ogaStatementView");
+  });
+
+  guardBtn(document.getElementById("oBtnRegForm"), () => {
+    const list = DB.issuedWorkers.filter(w => w.registered);
+    document.getElementById("workersRosterList").innerHTML = list.map(w => `
+      <div class="log-row" style="display:flex; gap:8px; align-items:center;">
+        ${w.livePhoto ? `<img src="${w.livePhoto}" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" />` : ""}
+        <div><strong>${w.name}</strong> (${w.regCode})<br/><small>Acct: ${w.monnifyAccount} • WA: ${w.whatsapp}</small></div>
+      </div>
+    `).join("") || "<p>Ko si oṣìṣẹ́ tí ó forúkọsílẹ̀ pẹ̀lú Live Photo sibẹ.</p>";
+    showView("ogaRegFormView");
+  });
+
+  function renderReconcile() {
+    const now = Date.now();
+    const sevenD = 7 * 24 * 60 * 60 * 1000;
+    const thirtyD = 30 * 24 * 60 * 60 * 1000;
+    let weekly = 0, monthly = 0, totalSales = 0;
+
+    (DB.salesLogs || []).forEach(s => {
+      const amt = Number(s.amount || 0);
+      const t = new Date(s.timestamp).getTime();
+      totalSales += amt;
+      if (now - t <= sevenD) weekly += amt;
+      if (now - t <= thirtyD) monthly += amt;
+    });
+
+    document.getElementById("ogaRemitWorkerSelect").innerHTML = DB.issuedWorkers.map(w =>
+      `<option value="${w.regCode}">${w.name} (${w.regCode})</option>`
+    ).join("");
+
+    let totalShortfall = 0;
+    let totalRemitted = 0;
+    document.getElementById("workerBalancesList").innerHTML = DB.issuedWorkers.map(w => {
+      const owed = Number(w.priorBalanceOwed || 0);
+      const sold = Number(w.cashSoldToday || 0);
+      const rem = Number(w.cashRemittedToday || 0);
+      const shortfall = owed + Math.max(0, sold - rem);
+      totalShortfall += shortfall;
+      totalRemitted += rem;
+      return `<div class="log-row"><strong>${w.name} (${w.regCode})</strong>: Tà ₦${sold.toLocaleString()} • San ₦${rem.toLocaleString()} • Gbèsè: <strong>₦${shortfall.toLocaleString()}</strong></div>`;
+    }).join("") || "<p>Ko si oṣìṣẹ́.</p>";
+
+    const nonCashOrOga = (DB.salesLogs || [])
+      .filter(s => s.paymentType !== "CASH_PAYMENT" || s.actorRole === "oga")
+      .reduce((a, b) => a + Number(b.amount || 0), 0);
+
+    const balanced = (totalRemitted + nonCashOrOga + totalShortfall) >= totalSales && totalShortfall === 0;
+    document.getElementById("recWeeklySales").innerText = `₦${weekly.toLocaleString()}`;
+    document.getElementById("recMonthlySales").innerText = `₦${monthly.toLocaleString()}`;
+    document.getElementById("recIndicatorDot").className = "indicator-dot " + (balanced ? "dot-green" : "dot-red");
+    document.getElementById("recStatusText").innerText = balanced
+      ? `DỌ́GBA (GREEN): Àpapọ̀ Ọjà ₦${totalSales.toLocaleString()} pé.`
+      : `KÒ DỌ́GBA (RED): Àpapọ̀ Ọjà ₦${totalSales.toLocaleString()} • Àìpé/Gbèsè: ₦${totalShortfall.toLocaleString()}.`;
+  }
+
+  guardBtn(document.getElementById("oBtnReconcile"), () => {
+    renderReconcile();
+    showView("ogaReconcileView");
+  });
+
+  guardBtn(document.getElementById("ogaRecordRemitBtn"), async () => {
+    const code = document.getElementById("ogaRemitWorkerSelect").value;
+    const amt = Number(document.getElementById("ogaRemitAmountInput").value);
+    if (!code || !amt || amt <= 0) {
+      setStatus("Yan oṣìṣẹ́ àti iye owó.", "#dc2626");
+      return;
+    }
+    await apiPost("/api/remit", { regCode: code, amount: amt });
+    applyRemittance(code, amt);
+    document.getElementById("ogaRemitAmountInput").value = "";
+    renderReconcile();
+    setStatus(`A ti gba ₦${amt.toLocaleString()} fún ${code}.`, "#16a34a");
+  });
+
+  guardBtn(document.getElementById("oBtnMonnifyCfg"), () => {
+    document.getElementById("cfgRenderAppLink").value = DB.renderAppLink || "";
+    document.getElementById("cfgMonnifyApiKey").value = DB.monnifyConfig.apiKey || "";
+    document.getElementById("cfgMonnifyContract").value = DB.monnifyConfig.contractCode || "";
+    document.getElementById("cfgBackendUrl").value = DB.monnifyConfig.backendUrl || "";
+    document.getElementById("cfgBackendSecret").value = DB.monnifyConfig.backendSecret || "";
+    showView("ogaMonnifyCfgView");
+  });
+
+  guardBtn(document.getElementById("openRenderLinkBtn"), () => {
+    const link = document.getElementById("cfgRenderAppLink").value.trim() || DB.renderAppLink;
+    if (!link) {
+      setStatus("Tẹ Render App Link.", "#dc2626");
+      return;
+    }
+    DB.renderAppLink = link;
+    saveDB();
+    window.open(link, "_blank");
+  });
+
+  guardBtn(document.getElementById("saveMonnifyCfgBtn"), () => {
+    DB.renderAppLink = document.getElementById("cfgRenderAppLink").value.trim();
+    DB.monnifyConfig.apiKey = document.getElementById("cfgMonnifyApiKey").value.trim();
+    DB.monnifyConfig.contractCode = document.getElementById("cfgMonnifyContract").value.trim();
+    DB.monnifyConfig.backendUrl = document.getElementById("cfgBackendUrl").value.trim();
+    DB.monnifyConfig.backendSecret = document.getElementById("cfgBackendSecret").value.trim();
+    saveDB();
+    updateBackendPill();
+    setStatus("A ti fi Monnify, Backend & Render Link pamọ́!", "#16a34a");
+  });
+
+  guardBtn(document.getElementById("testBackendSyncBtn"), async () => {
+    DB.renderAppLink = document.getElementById("cfgRenderAppLink").value.trim();
+    DB.monnifyConfig.apiKey = document.getElementById("cfgMonnifyApiKey").value.trim();
+    DB.monnifyConfig.contractCode = document.getElementById("cfgMonnifyContract").value.trim();
+    DB.monnifyConfig.backendUrl = document.getElementById("cfgBackendUrl").value.trim();
+    DB.monnifyConfig.backendSecret = document.getElementById("cfgBackendSecret").value.trim();
+    saveDB();
+
+    if (!getBackendBaseUrl()) {
+      setStatus("Tẹ Node.js Backend URL ní àkọ́kọ́.", "#dc2626");
+      return;
+    }
+    const health = await apiRequest("GET", "/health");
+    if (!health || !health.ok) {
+      setStatus("Kò lè sopọ̀ mọ́ Backend URL. Ṣàyẹ̀wò link tàbí Render server.", "#dc2626");
+      return;
+    }
+    await syncStateFromBackend();
+    setStatus("Backend ti sopọ̀ & sync ti parí ní kíkún!", "#16a34a");
+  });
+
+  guardBtn(document.getElementById("oBtnStock"), () => {
+    let stockVal = 0;
+    Object.keys(DB.catalog).forEach(net => {
+      ["data", "airtime"].forEach(srv => {
+        (DB.catalog[net][srv] || []).forEach(p => {
+          stockVal += Number(p.price || 0) * Number(p.stock || 0);
+        });
+      });
+    });
+    document.getElementById("ogaCapDisp").innerText = `₦${Number(DB.capital).toLocaleString()}`;
+    document.getElementById("ogaStockValDisp").innerText = `₦${stockVal.toLocaleString()}`;
+    showView("ogaStockView");
+  });
+
+  guardBtn(document.getElementById("addOgaStockBtn"), async () => {
+    const net = document.getElementById("stNet").value;
+    const srv = document.getElementById("stSrv").value;
+    const name = document.getElementById("stName").value.trim();
+    const price = Number(document.getElementById("stPrice").value);
+    const qty = Number(document.getElementById("stQty").value);
+    if (!name || price <= 0 || qty <= 0) {
+      setStatus("Fọwọ́ sí orúkọ plan, iye owó, àti qty.", "#dc2626");
+      return;
+    }
+    const list = DB.catalog[net][srv];
+    const ex = list.find(i => i.name.toLowerCase() === name.toLowerCase());
+    if (ex) {
+      ex.stock = Number(ex.stock) + qty;
+      ex.price = price;
+    } else {
+      list.push({ id: `${net}-${srv}-${Date.now()}`, name, price, stock: qty });
+    }
+    await apiPost("/api/stock/upsert", { network: net, service: srv, name, price, qty });
+    saveDB();
+    renderSalePlans();
+    setStatus(`A ti fi ${qty} × ${name} wọlé sínú Stock!`, "#16a34a");
+  });
+
+  guardBtn(document.getElementById("oBtnRegEngine"), () => {
+    document.getElementById("genRenderLinkInput").value = DB.renderAppLink || "";
+    document.getElementById("sendWorkerCredsWhatsappBtn").classList.add("hidden");
+    showView("ogaRegEngineView");
+  });
+
+  guardBtn(document.getElementById("generateWorkerCredsBtn"), async () => {
+    const name = document.getElementById("genWorkerName").value.trim();
+    const wa = document.getElementById("genWorkerPhone").value.trim();
+    const renderLink = document.getElementById("genRenderLinkInput").value.trim() || DB.renderAppLink || "";
+    if (!name || !/^[0-9]{11}$/.test(wa)) {
+      setStatus("Tẹ orúkọ oṣìṣẹ́ àti WhatsApp number (11 digits).", "#dc2626");
+      return;
+    }
+    if (renderLink) DB.renderAppLink = renderLink;
+
+    const regCode = `SKY-W-${101 + DB.issuedWorkers.length}`;
+    const enginePassword = `PASS-${Math.floor(1000 + Math.random() * 9000)}`;
+    const monnifyAccount = "6011000" + String(Math.floor(100 + Math.random() * 899));
+
+    const workerObj = {
+      regCode, name, whatsapp: wa, enginePassword,
+      loginPassword: null, registered: false, livePhoto: null,
+      monnifyAccount, cashSoldToday: 0, cashRemittedToday: 0,
+      priorBalanceOwed: 0, settled9pmToday: false, debtFlagged1130pm: false,
+      lastScheduleDay: new Date().toDateString()
+    };
+
+    await apiPost("/api/workers/issue", workerObj);
+    DB.issuedWorkers.push(workerObj);
+    saveDB();
+    lastGeneratedWorker = { ...workerObj, renderLink };
+
+    const box = document.getElementById("generatedCredsBox");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div><strong>Orúkọ:</strong> ${name}</div>
+      <div><strong>Register Code:</strong> ${regCode}</div>
+      <div><strong>Access Password:</strong> ${enginePassword}</div>
+      <div><strong>Monnify Acct:</strong> ${monnifyAccount}</div>
+    `;
+    document.getElementById("sendWorkerCredsWhatsappBtn").classList.remove("hidden");
+    setStatus(`A ti ṣẹ̀dá code (${regCode}) fún ${name}!`, "#16a34a");
+  });
+
+  guardBtn(document.getElementById("sendWorkerCredsWhatsappBtn"), () => {
+    const linkNow = document.getElementById("genRenderLinkInput").value.trim() || (lastGeneratedWorker && lastGeneratedWorker.renderLink) || DB.renderAppLink || "";
+    if (!lastGeneratedWorker) return;
+    if (!linkNow) {
+      setStatus("Tẹ Render App Link kí o tó fi ránṣẹ́ sí WhatsApp.", "#dc2626");
+      return;
+    }
+    DB.renderAppLink = linkNow;
+    saveDB();
+    const msg = `Kaabọ sí SKY DAEMA (SKY DATA AIRTIME ENTERPRISE MASTER APP) — ${lastGeneratedWorker.name}!\nRegister Code: ${lastGeneratedWorker.regCode}\nAccess Password: ${lastGeneratedWorker.enginePassword}\nMonnify Acct: ${lastGeneratedWorker.monnifyAccount}\nApp Link: ${linkNow}`;
+    window.open(`https://wa.me/234${lastGeneratedWorker.whatsapp.slice(1)}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+
+  function renderP2P() {
+    document.getElementById("p2pMessagesLog").innerHTML = (DB.messages || []).map(m =>
+      `<div class="log-row"><strong>${m.from}</strong> → <strong>${m.to}</strong>: ${m.text} <small>(${m.timestamp})</small></div>`
+    ).join("") || "<p>Ko si message sibẹ.</p>";
+  }
+
+  guardBtn(document.getElementById("oBtnWhatsAppP2P"), () => {
+    const sel = document.getElementById("p2pTarget");
+    sel.innerHTML = `<option value="ALL">Gbogbo Àwọn Oṣìṣẹ́ (Broadcast)</option>`;
+    DB.issuedWorkers.forEach(w => {
+      const opt = document.createElement("option");
+      opt.value = w.regCode;
+      opt.textContent = `${w.name} (${w.regCode}) — ${w.whatsapp}`;
+      sel.appendChild(opt);
+    });
+    renderP2P();
+    showView("ogaMessagesP2PView");
+  });
+
+  guardBtn(document.getElementById("sendP2PInternalBtn"), async () => {
+    const target = document.getElementById("p2pTarget").value;
+    const text = document.getElementById("p2pMessageText").value.trim();
+    if (!text) return;
+    await apiPost("/api/messages", { from: DB.oga.regCode, to: target, text });
+    DB.messages.unshift({ id: "P2P-" + Date.now(), from: "Ọ̀GÁ", to: target, text, timestamp: new Date().toLocaleString() });
+    document.getElementById("p2pMessageText").value = "";
+    saveDB();
+    renderP2P();
+    setStatus(`Message ti lọ sí ${target}!`, "#16a34a");
+  });
+
+  guardBtn(document.getElementById("openWhatsAppShareBtn"), () => {
+    const target = document.getElementById("p2pTarget").value;
+    const text = document.getElementById("p2pMessageText").value.trim() || "Ìránṣẹ́ láti ọ̀dọ̀ Ọ̀gá (SKY DAEMA)";
+    const w = DB.issuedWorkers.find(item => item.regCode === target);
+    const url = (w && /^[0-9]{11}$/.test(w.whatsapp))
+      ? `https://wa.me/234${w.whatsapp.slice(1)}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+  });
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    purgeExpiredCalcStorage();
+    runSettlementScheduleCheck();
+    applyLanguageEngine(DB.language, false);
+    updateBackendPill();
+    saveDB();
+    renderSalePlans();
+    showView("welcomeView");
+
+    if (getBackendBaseUrl()) {
+      await syncStateFromBackend();
+    }
+
+    setInterval(runSettlementScheduleCheck, 60000);
+  });
+</script>
+</body>
+</html>
