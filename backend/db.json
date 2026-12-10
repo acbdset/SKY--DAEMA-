@@ -1,0 +1,49 @@
+{
+  "maxAmount": 10000000,
+  "capital": 5000,
+  "autoRestockQty": 1,
+  "renderAppLink": "",
+  "vtuDashboardUrl": "",
+  "oga": {
+    "name": "Ọ̀gá SKY DAEMA",
+    "regCode": "SKY-OGA-2026",
+    "accessPassword": "SkyOga#2026!",
+    "whatsapp": "07069344855",
+    "monnifyAccount": "6011000001",
+    "loginPassword": null,
+    "registered": false,
+    "livePhoto": null
+  },
+  "issuedWorkers": [],
+  "catalog": {
+    "mtn": {
+      "data": [
+        { "id": "mtn-500", "name": "500MB SME", "price": 250, "stock": 20 },
+        { "id": "mtn-1gb", "name": "1GB SME", "price": 450, "stock": 20 },
+        { "id": "mtn-2gb", "name": "2GB SME", "price": 900, "stock": 15 },
+        { "id": "mtn-10m", "name": "Enterprise Bulk ₦10,000,000", "price": 10000000, "stock": 10 }
+      ],
+      "airtime": [
+        { "id": "mtn-a100", "name": "₦100", "price": 100, "stock": 40 },
+        { "id": "mtn-a200", "name": "₦200", "price": 200, "stock": 30 },
+        { "id": "mtn-a500", "name": "₦500", "price": 500, "stock": 20 }
+      ]
+    },
+    "airtel": {
+      "data": [{ "id": "air-1gb", "name": "1GB CG", "price": 450, "stock": 15 }],
+      "airtime": [{ "id": "air-a100", "name": "₦100", "price": 100, "stock": 25 }]
+    },
+    "glo": {
+      "data": [{ "id": "glo-1gb", "name": "1GB CG", "price": 420, "stock": 15 }],
+      "airtime": [{ "id": "glo-a100", "name": "₦100", "price": 100, "stock": 25 }]
+    },
+    "9mobile": {
+      "data": [{ "id": "9m-1gb", "name": "1GB SME", "price": 350, "stock": 15 }],
+      "airtime": [{ "id": "9m-a100", "name": "₦100", "price": 100, "stock": 25 }]
+    }
+  },
+  "salesLogs": [],
+  "statements": [],
+  "messages": [],
+  "otps": {}
+}
